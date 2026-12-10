@@ -1,0 +1,142 @@
+{
+  "conditions": [
+    {
+      "id": "no-skills",
+      "label": "No skill"
+    },
+    {
+      "id": "frontend-design",
+      "label": "frontend-design"
+    },
+    {
+      "id": "taste-v2",
+      "label": "taste-skill v2"
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek",
+      "label": "DeepSeek V4.1 Flash"
+    },
+    {
+      "id": "muse",
+      "label": "Muse Ember 1.1 Free"
+    }
+  ],
+  "runs": [
+    {
+      "id": "no-skills__deepseek",
+      "condition": "no-skills",
+      "conditionLabel": "No skill",
+      "model": "deepseek",
+      "modelLabel": "DeepSeek V4.1 Flash",
+      "app": "Lattice",
+      "seconds": 7200,
+      "build": true,
+      "routes": 5,
+      "events": 236,
+      "edits": 23,
+      "skillCalls": 0,
+      "skillNote": "no skills available",
+      "note": ""
+    },
+    {
+      "id": "no-skills__muse",
+      "condition": "no-skills",
+      "conditionLabel": "No skill",
+      "model": "muse",
+      "modelLabel": "Muse Ember 1.1 Free",
+      "app": "Synapse",
+      "seconds": 107,
+      "build": true,
+      "routes": 5,
+      "events": 66,
+      "edits": 10,
+      "skillCalls": 0,
+      "skillNote": "no skills available",
+      "note": ""
+    },
+    {
+      "id": "frontend-design__deepseek",
+      "condition": "frontend-design",
+      "conditionLabel": "frontend-design",
+      "model": "deepseek",
+      "modelLabel": "DeepSeek V4.1 Flash",
+      "app": "Trellis",
+      "seconds": 1833,
+      "build": true,
+      "routes": 5,
+      "events": 349,
+      "edits": 53,
+      "skillCalls": 1,
+      "skillNote": "anthropics/skills@c82f95b",
+      "note": ""
+    },
+    {
+      "id": "frontend-design__muse",
+      "condition": "frontend-design",
+      "conditionLabel": "frontend-design",
+      "model": "muse",
+      "modelLabel": "Muse Ember 1.1 Free",
+      "app": "Re:member",
+      "seconds": 146,
+      "build": true,
+      "routes": 5,
+      "events": 99,
+      "edits": 13,
+      "skillCalls": 1,
+      "skillNote": "anthropics/skills@c82f95b",
+      "note": ""
+    },
+    {
+      "id": "taste-v2__deepseek",
+      "condition": "taste-v2",
+      "conditionLabel": "taste-skill v2",
+      "model": "deepseek",
+      "modelLabel": "DeepSeek V4.1 Flash",
+      "app": "Thoughtkeep",
+      "seconds": 6584,
+      "build": true,
+      "routes": 5,
+      "events": 821,
+      "edits": 123,
+      "skillCalls": 1,
+      "skillNote": "taste-skill v2.5.1",
+      "note": "Built its pages as static HTML served through Next rewrites (/1 to /5), not as React routes."
+    },
+    {
+      "id": "taste-v2__muse",
+      "condition": "taste-v2",
+      "conditionLabel": "taste-skill v2",
+      "model": "muse",
+      "modelLabel": "Muse Ember 1.1 Free",
+      "app": "Second Brain",
+      "seconds": 587,
+      "build": true,
+      "routes": 5,
+      "events": 243,
+      "edits": 27,
+      "skillCalls": 1,
+      "skillNote": "taste-skill v2.5.1",
+      "note": ""
+    }
+  ],
+  "method": [
+    {
+      "title": "Setup",
+      "html": "<ul><li><code>opencode</code> v2.4.5, provider <code>opencode-go</code>, reasoning variant <code>high</code>, <code>--auto</code>, private server per run.</li><li>Fresh <code>create-next-app</code> (App Router, TypeScript, Tailwind 4) for every run.</li><li><b>One attempt per cell</b>, no human follow-up, no retries.</li></ul>"
+    },
+    {
+      "title": "The prompt",
+      "html": "<p>I want you to design the landing page for a note-taking application as essentially a second brain. You should design five iterations and each of them should be accessible within the /1, /2, /3, /4, and /5 pages. And then you should add a little button that lets me switch between them easily. (Skill conditions prefix it with \u201cUsing &lt;skill&gt; skill,\u201d.)</p>"
+    },
+    {
+      "title": "Skills",
+      "html": "<ul><li><a href=\"https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design\">anthropics/skills \u00b7 frontend-design @ c82f95b</a> (Apache-2.0)</li><li><a href=\"https://github.com/Leonxlnx/taste-skill/tree/v2.5.1/skills/taste-skill\">Leonxlnx/taste-skill \u00b7 v2.5.1</a>, installed as <code>design-taste-frontend</code> (MIT)</li></ul>"
+    },
+    {
+      "title": "Caveats",
+      "html": "<ul><li>Single attempt each. Treat differences as anecdotes, not statistics.</li><li>Runs overlapped on one machine, so durations are rough.</li><li>The first <b>No skill</b> run on DeepSeek loaded a stale global <code>frontend-design</code> from the host\u2019s skill folder. Both No-skill runs were redone with <code>OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1</code>; the dashboard shows only the clean reruns.</li><li>No cost or token data was captured.</li><li>Judging taste is left to your eyes: the build check only proves the pages compile.</li></ul>"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thoughtkeep: five directions</title>
+<meta name="description" content="Five landing-page directions for Thoughtkeep, a note-taking app that keeps every note as a Markdown file.">
+<style>
+  :root { --bg: #eeecea; --ink: #22211f; --muted: #625f5b; --line: rgb(34 33 31 / .18); --card: #fff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(100% - 48px, 1120px); margin: 0 auto; }
+  header { padding: 28px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: -.02em; }
+  .mark { width: 20px; height: 20px; display: inline-grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .mark i { display: block; background: currentColor; border-radius: 50%; }
+  .mark i:nth-child(4) { border-radius: 2px; }
+  .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .back:hover { color: var(--ink); }
+  main { padding: 100px 0 80px; }
+  h1 { font-size: clamp(40px, 6vw, 76px); line-height: 1.02; letter-spacing: -.045em; font-weight: 500; margin: 0 0 18px; max-width: 900px; }
+  .lead { max-width: 560px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
+  .card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: start; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; transition: transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s ease; }
+  .card:hover { transform: translateY(-2px); border-color: var(--ink); }
+  .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .num { font: 500 13px/1 ui-monospace, "SFMono-Regular", Menlo, monospace; color: var(--muted); padding-top: 4px; }
+  .name { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+  .desc { color: var(--muted); font-size: 14px; line-height: 1.45; margin-top: 5px; }
+  .swatch { width: 100%; height: 6px; border-radius: 99px; margin-top: 18px; background: var(--swatch); }
+  .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  footer { border-top: 1px solid var(--line); padding: 18px 0 30px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding-top: 64px; } h1 { font-size: clamp(36px, 10vw, 54px); } .card { grid-template-columns: 44px minmax(0, 1fr); padding: 20px; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/1"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Thoughtkeep</a>
+    <a class="back" href="/1">Open direction I</a>
+  </header>
+  <main>
+    <h1>Five directions.<br>One folder of notes.</h1>
+    <p class="lead">The same product, written and built five ways. Pick the one you want to read; the small numeral in the top bar of any direction opens the same five.</p>
+    <div class="grid">
+      <a class="card" href="/1" style="--swatch: #f7941d">
+        <span class="num">01</span>
+        <span><span class="name">Marginalia</span><span class="desc">Warm white, navy and orange. A centred ask window, an editorial statement and a file card.</span><span class="swatch" aria-hidden="true"></span></span>
+      </a>
+      <a class="card" href="/2" style="--swatch: #9a3c4c">
+        <span class="num">02</span>
+        <span><span class="name">Commonplace</span><span class="desc">Plaster and rose, round corners. A collage hero, a three-step setup and a lit footer.</span><span class="swatch" aria-hidden="true"></span></span>
+      </a>
+      <a class="card" href="/3" style="--swatch: #06525c">
+        <span class="num">03</span>
+        <span><span class="name">Field notes</span><span class="desc">Teal on paper, tight and technical. A triptych of note cards, tabs and a graph.</span><span class="swatch" aria-hidden="true"></span></span>
+      </a>
+      <a class="card" href="/4" style="--swatch: #c9a45a">
+        <span class="num">04</span>
+        <span><span class="name">Night desk</span><span class="desc">Warm black and gold. A dark workbench, a split window and a brass import panel.</span><span class="swatch" aria-hidden="true"></span></span>
+      </a>
+      <a class="card" href="/5" style="--swatch: #5c6b54">
+        <span class="num">05</span>
+        <span><span class="name">Reading room</span><span class="desc">Stone and olive, quiet and open. A statement hero, a note on disk and a name set wide.</span><span class="swatch" aria-hidden="true"></span></span>
+      </a>
+    </div>
+  </main>
+  <footer><span>Thoughtkeep · a design study in five directions</span><span>Every note is a Markdown file in a folder you choose.</span></footer>
+</div>
+</body>
+</html>

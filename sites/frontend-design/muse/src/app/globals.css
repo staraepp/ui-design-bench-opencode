@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-plex);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+}
+
+.f-grotesk { font-family: var(--font-space), system-ui, sans-serif; }
+.f-news { font-family: var(--font-spectral), Georgia, serif; }
+.f-plex { font-family: var(--font-plex), ui-monospace, monospace; }
+.f-archivo { font-family: var(--font-archivo), system-ui, sans-serif; }
+.f-caveat { font-family: var(--font-caveat), cursive; }
+
+:focus-visible {
+  outline: 3px solid #e9a820;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection { background: #f2b705; color: #14213d; }
+
+/* One orchestrated entrance per page, nothing scattered */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-1 { animation-delay: 0.08s; }
+.rise-2 { animation-delay: 0.16s; }
+.rise-3 { animation-delay: 0.24s; }
+
+@keyframes vine-grow {
+  from { stroke-dashoffset: 1400; }
+  to { stroke-dashoffset: 0; }
+}
+.vine-path {
+  stroke-dasharray: 1400;
+  animation: vine-grow 2.4s ease-out both;
+}
+
+input[type="range"] { accent-color: #4c956c; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .rise-1, .rise-2, .rise-3, .vine-path { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
